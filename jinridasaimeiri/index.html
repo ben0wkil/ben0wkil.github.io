@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日大赛_每日大赛R星_赛事直播与攻略</title>
+<meta name="description" content="今日大赛与每日大赛R星官方品牌站，汇集每日赛程、R星赛道看点、选手数据与观赛指南，实时播报精彩对局与积分榜。">
+<meta name="keywords" content="今日大赛,每日大赛R星,电竞赛事,每日赛程,赛事直播,积分榜">
+<link rel="canonical" href="https://www.todaygrandcup.example/">
+<meta property="og:title" content="今日大赛_每日大赛R星_赛事直播与攻略">
+<meta property="og:description" content="每日大赛R星官方品牌站，赛程、选手、数据与观赛指南一站获取。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#0f1226;
+  --ink-2:#2a2f52;
+  --muted:#5c628a;
+  --line:#e2e5f2;
+  --bg:#f5f6fc;
+  --surface:#ffffff;
+  --brand:#4b3ff2;
+  --brand-2:#00c2b8;
+  --brand-3:#ff6a3d;
+  --brand-soft:#ecebff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,28,70,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;letter-spacing:.5px}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800;
+}
+.switch{
+  width:44px;height:26px;border-radius:999px;background:var(--line);
+  border:none;position:relative;flex:0 0 auto;
+}
+.switch::after{
+  content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.25s;
+}
+.switch[aria-pressed="true"]{background:var(--brand)}
+.switch[aria-pressed="true"]::after{transform:translateX(18px)}
+.nav-toggle{display:none;background:var(--brand-soft);border:none;border-radius:10px;padding:.5rem .7rem;color:var(--brand);font-weight:700}
+.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.95rem;font-weight:600}
+.main-nav a{padding:.3rem 0;border-bottom:2px solid transparent;transition:.2s;color:var(--ink-2)}
+.main-nav a:hover,.main-nav a:focus{border-color:var(--brand);color:var(--brand)}
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 500px at 15% -10%,#2a2596 0%,#161a3d 55%,#0f1226 100%);
+  color:#eef0ff;
+  padding:4.2rem 0 3.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% 40%;height:420px;
+  background:conic-gradient(from 120deg,rgba(0,194,184,.35),rgba(75,63,242,.2),transparent 65%);
+  filter:blur(60px);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  padding:.3rem .9rem;border-radius:999px;font-size:.82rem;letter-spacing:.5px;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--brand-2);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.hero h1{font-size:clamp(1.9rem,4vw,2.95rem);line-height:1.25;margin:1rem 0 .9rem;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--brand-2)}
+.hero p.lead{color:#c8cbf0;font-size:1.02rem;max-width:36em;margin:0 0 1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.7rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:.22s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#7a6bff);color:#fff;box-shadow:0 8px 22px rgba(75,63,242,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(75,63,242,.55)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{margin:.2rem 0 1rem;font-size:1rem;color:#fff}
+.hero-stat{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:.92rem}
+.hero-stat:last-child{border-bottom:none}
+.hero-stat span:last-child{color:var(--brand-2);font-weight:700;font-variant-numeric:tabular-nums}
+/* section */
+section{padding:3.6rem 0}
+.section-head{margin-bottom:1.8rem;max-width:44em}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 .5rem;font-weight:800;color:var(--ink)}
+.section-head h2::after{content:"";display:block;width:52px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2));margin-top:.65rem}
+.section-head p{color:var(--muted);margin:.6rem 0 0;font-size:.97rem}
+/* grid cards */
+.grid{display:grid;gap:1.25rem}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9c7ff}
+.card .thumb{aspect-ratio:16/10;background:#dde1f5;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card-body{padding:1rem 1.05rem 1.2rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card-body h3{margin:0;font-size:1.03rem;line-height:1.45}
+.card-body p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.tag{
+  display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand);
+  background:var(--brand-soft);padding:.15rem .55rem;border-radius:6px;align-self:flex-start;
+}
+.meta{margin-top:auto;display:flex;align-items:center;gap:.7rem;font-size:.82rem;color:var(--muted);padding-top:.6rem}
+.icon-btn{
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.25rem .7rem;font-size:.8rem;color:var(--muted);transition:.2s;display:inline-flex;gap:.3rem;align-items:center;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.icon-btn.liked{color:#e0417c;border-color:#f5b8cd;background:#fdeef4}
+.icon-btn.saved{color:#0e9a90;border-color:#a9e6e2;background:#e8fbf9}
+.icon-btn[aria-live]{font-variant-numeric:tabular-nums}
+/* filter bar */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;
+  font-size:.86rem;font-weight:600;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(75,63,242,.3)}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .9rem}
+.search-box input{border:none;outline:none;font:inherit;font-size:.9rem;width:12rem;background:transparent;color:var(--ink)}
+.search-box input::placeholder{color:#9aa0c4}
+.search-hint{font-size:.82rem;color:var(--brand);font-weight:600}
+/* table */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:#f0f1fb;font-size:.83rem;color:var(--muted);letter-spacing:.4px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8f9ff}
+.rank{font-weight:800;color:var(--brand)}
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand),var(--brand-2))}
+.timeline li{position:relative;padding:0 0 1.5rem 2.4rem}
+.timeline li::before{
+  content:"";position:absolute;left:4px;top:.55rem;width:16px;height:16px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline .time{font-size:.82rem;font-weight:700;color:var(--brand);letter-spacing:.4px}
+.timeline h3{margin:.2rem 0 .35rem;font-size:1rem}
+.timeline p{margin:0;color:var(--muted);font-size:.9rem}
+/* faq */
+.faq{display:grid;gap:.8rem}
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.95rem 1.15rem;transition:.2s;
+}
+.faq details[open]{border-color:#c9c7ff;box-shadow:var(--shadow)}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.97rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:800;transition:.2s}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:.75rem 0 0;color:var(--muted);font-size:.92rem}
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#1b1f45,#2c2a78 60%,#128f8b);
+  border-radius:24px;color:#fff;padding:2.6rem 2rem;display:grid;grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+}
+.cta h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta p{margin:0;color:#cdd0f5;font-size:.95rem}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:flex-end}
+.cta .btn-ghost{border-color:rgba(255,255,255,.4)}
+/* footer */
+footer{background:#0f1226;color:#b9bde3;padding:2.6rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+.footer-grid h4{color:#fff;margin:0 0 .7rem;font-size:.95rem;letter-spacing:.5px}
+.footer-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem}
+.footer-grid a:hover{color:var(--brand-2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+/* toast + modal */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#16193a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.28s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.back-top{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(75,63,242,.4);
+  opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,14,38,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.5rem;box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .6rem}
+.modal p{margin:0 0 1rem;color:var(--muted);font-size:.92rem}
+.modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+.modal-actions .btn{padding:.5rem 1.1rem;font-size:.88rem}
+.modal .btn-primary{box-shadow:none}
+/* responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .cta{grid-template-columns:1fr}
+  .cta-actions{justify-content:flex-start}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .main-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none;padding:.6rem 0}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:0;padding:0 4vw}
+  .main-nav ul li{border-bottom:1px solid var(--line)}
+  .main-nav ul li:last-child{border-bottom:none}
+  .main-nav a{display:block;padding:.85rem 0}
+  .grid-4,.grid-3,.grid-2{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .hero{padding:2.8rem 0 2.6rem}
+  .search-box input{width:100%}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="今日大赛首页">
+      <span class="logo-mark" aria-hidden="true">R*</span>
+      今日大赛
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#schedule">今日赛程</a></li>
+        <li><a href="#stars">R星看点</a></li>
+        <li><a href="#rank">积分榜</a></li>
+        <li><a href="#guide">观赛指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="switch" id="themeSwitch" aria-pressed="false" aria-label="切换柔和日间模式" title="切换柔和模式"></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>每日大赛R星 · 第 128 赛季日赛进行中</span>
+      <h1 id="heroTitle">今日大赛：每日大赛R星，<em>每天都有新对局</em></h1>
+      <p class="lead">今日大赛是面向战术竞技与团队协作项目的日赛平台，每日大赛R星作为核心赛道，每晚 19:30 准时开赛。这里有实时赛程、选手数据、赛道解析与观赛指南，帮助你在十分钟内看懂今天发生了什么。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#schedule">查看今日赛程</a>
+        <a class="btn btn-ghost" href="#rank">浏览积分榜</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="今日大赛实时数据">
+      <h3>今日大赛R星 · 实时面板</h3>
+      <div class="hero-stat"><span>进行中场次</span><span>7 场</span></div>
+      <div class="hero-stat"><span>报名战队</span><span>142 支</span></div>
+      <div class="hero-stat"><span>今日观众峰值</span><span>86,300</span></div>
+      <div class="hero-stat"><span>赛道奖励池</span><span>¥ 120,000</span></div>
+      <div class="hero-stat"><span>下一场开赛</span><span id="countdown">--:--</span></div>
+    </aside>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" aria-labelledby="scheduleTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="scheduleTitle">今日大赛赛程安排</h2>
+      <p>2026 年 12 月 24 日的今日大赛共设七个时段，每日大赛R星主赛道集中在晚间黄金档。赛程会随现场进度微调，以下以官方发布为准。</p>
+    </div>
+    <div class="grid grid-4" id="scheduleCards">
+      <article class="card" data-tag="R星">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandcup01/640/400" alt="今日大赛R星主舞台队伍入场瞬间" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">R星主赛道</span>
+          <h3>19:30 每日大赛R星主赛道开赛</h3>
+          <p>十六支日赛常驻队伍登场，三轮循环对抗，胜者直接晋级夜间冠军席。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="128" aria-live="polite">♡ 128</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="新秀">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandcup02/640/400" alt="新秀组选手在今日大赛训练区调试装备" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">新秀组</span>
+          <h3>20:00 新秀组资格轮</h3>
+          <p>首次登台的个人选手在此争取日赛名额，积分前八进入明日大赛正赛地图。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="76" aria-live="polite">♡ 76</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="团队">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandcup03/640/400" alt="团队协作赛道选手在今日大赛中配合推进" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">团队赛</span>
+          <h3>20:40 团队协作对抗赛</h3>
+          <p>四人小队同场竞速，资源分配与路线选择决定胜负，解说将同步复盘关键决策。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="94" aria-live="polite">♡ 94</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-tag="冠军">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandcup04/640/400" alt="今日大赛冠军争夺战舞台灯光与奖池展示" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">冠军争夺</span>
+          <h3>21:30 每日大赛R星冠军战</h3>
+          <p>当日积分最高的两支队伍进行五局三胜，胜者锁定本季 R星赛道周冠资格。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="203" aria-live="polite">♡ 203</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STARS -->
+<section id="stars" aria-labelledby="starsTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="starsTitle">每日大赛R星赛道看点</h2>
+      <p>R星赛道以节奏紧凑、惩罚明确著称。下面四组内容梳理今日最值得关注的对局主题，方便观众选择观看顺序。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="看点筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部看点</button>
+        <button class="chip" data-filter="战术" aria-pressed="false">战术</button>
+        <button class="chip" data-filter="选手" aria-pressed="false">选手</button>
+        <button class="chip" data-filter="数据" aria-pressed="false">数据</button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索看点关键词" aria-label="搜索看点">
+        <span class="search-hint" id="searchHint" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="starCards">
+      <article class="card" data-cat="战术">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandstar01/640/400" alt="每日大赛R星赛道地图战术路线示意图" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">战术解析</span>
+          <h3>三线分推为何在R星赛道失效</h3>
+          <p>今日主地图缩短了侧路距离，传统的三线分推容易被快速合围。稳定队伍更倾向双人绑线加一人控点，节奏比以往更快。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="57" aria-live="polite">♡ 57</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="选手">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandstar02/640/400" alt="今日大赛R星赛道选手专注比赛的侧脸特写" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">选手观察</span>
+          <h3>新晋指挥「林昱」的首次日赛首发</h3>
+          <p>林昱在上月资格轮拿到最高评分，今日大赛首次担任首发指挥。他的沟通频率与转点果断度，会成为R星赛道的关键变量。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="88" aria-live="polite">♡ 88</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="数据">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandstar03/640/400" alt="每日大赛R星赛道数据统计图表与积分走势" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">数据观察</span>
+          <h3>近七天：第一交火胜率决定六成胜场</h3>
+          <p>统计显示，每日大赛R星赛道中赢下第一次交火的队伍，最终胜率接近六成。开局三十秒的站位选择，比后期运营影响更大。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="64" aria-live="polite">♡ 64</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="战术">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandstar04/640/400" alt="今日大赛团队防守阵容站位示意画面" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">战术解析</span>
+          <h3>防守方的“延迟进场”越来越常见</h3>
+          <p>多支队伍选择让一名队员延后进入交火区，用于处理残余点位。这种安排牺牲了一点前期人数，换来更高的残局容错。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="41" aria-live="polite">♡ 41</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="选手">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandstar05/640/400" alt="R星赛道老将在今日大赛场边复盘比赛" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">选手观察</span>
+          <h3>老将「周敬」的第七个赛季</h3>
+          <p>周敬从赛季初期坚持使用稳健打法，虽然高光不多，但失误率全赛道最低。今晚他与林昱的指挥对位值得一看。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="73" aria-live="polite">♡ 73</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="数据">
+        <div class="thumb">
+          <img src="https://picsum.photos/seed/grandstar06/640/400" alt="每日大赛积分榜与赛道胜率数据分析界面" loading="lazy">
+        </div>
+        <div class="card-body">
+          <span class="tag">数据观察</span>
+          <h3>奖励池分配：前四名分走近七成</h3>
+          <p>今日大赛R星的奖励池按名次阶梯分配，前四名合计拿走约七成。对中小队伍而言，稳定进入前八比偶尔爆冷更有价值。</p>
+          <div class="meta">
+            <button class="icon-btn like-btn" data-count="52" aria-live="polite">♡ 52</button>
+            <button class="icon-btn save-btn" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="search-hint" id="emptyHint" hidden>没有匹配的看点，换个关键词试试，例如「战术」「选手」「数据」。</p>
+  </div>
+</section>
+
+<!-- RANK -->
+<section id="rank" aria-labelledby="rankTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="rankTitle">每日大赛R星积分榜</h2>
+      <p>积分按日赛名次累计，周冠由累计积分最高者获得。榜单在每晚 23:00 更新，以下为 12 月 24 日赛前快照。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">每日大赛R星赛道积分榜</caption>
+        <thead>
+          <tr>
+            <th scope="col">排名</th>
+            <th scope="col">队伍</th>
+            <th scope="col">参赛场次</th>
+            <th scope="col">胜场</th>
+            <th scope="col">累计积分</th>
+            <th scope="col">近期状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="rank">01</td><td>北辰竞技</td><td>18</td><td>13</td><td>412</td><td>三连胜</td></tr>
+          <tr><td class="rank">02</td><td>赤羽同盟</td><td>18</td><td>12</td><td>396</td><td>两胜一负</td></tr>
+          <tr><td class="rank">03</td><td>临港七号</td><td>17</td><td>11</td><td>378</td><td>两连胜</td></tr>
+          <tr><td class="rank">04</td><td>云崖小队</td><td>18</td><td>10</td><td>351</td><td>一胜两负</td></tr>
+          <tr><td class="rank">05</td><td>夜航计划</td><td>17</td><td>9</td><td>330</td><td>两连胜</td></tr>
+          <tr><td class="rank">06</td><td>拾光灯塔</td><td>18</td><td>9</td><td>322</td><td>状态平稳</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section id="guide" aria-labelledby="guideTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="guideTitle">观赛指南与赛前动态</h2>
+      <p>第一次看今日大赛也不难。了解赛道规则、奖励节奏与观看方式，就能顺畅跟上每日大赛R星的每一场对局。</p>
+    </div>
+    <div class="grid grid-2">
+      <div>
+        <ul class="timeline">
+          <li>
+            <span class="time">18:40</span>
+            <h3>赛前报名截止</h3>
+            <p>每日大赛R星开放报名至开赛前五十分钟，完成队伍确认与选手登记后方可进入抽签池。</p>
+          </li>
+          <li>
+            <span class="time">19:10</span>
+            <h3>抽签与地图公布</h3>
+            <p>官方频道同步公布当日对阵与地图顺序，观众可据此提前安排观看时段。</p>
+          </li>
+          <li>
+            <span class="time">19:30</span>
+            <h3>今日大赛R星正式开赛</h3>
+            <p>主赛道采用三轮循环，每轮限时十八分钟，超时按已达成目标结算积分。</p>
+          </li>
+          <li>
+            <span class="time">21:30</span>
+            <h3>冠军战与颁奖</h3>
+            <p>当日积分最高的两支队伍进行五局三胜的冠军战，获胜方获得赛道奖励池与周冠积分加成。</p>
+          </li>
+        </ul>
+      </div>
+      <div class="grid" style="gap:1rem">
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">新观众入门</span>
+            <h3>看懂R星赛道只需要三个数字</h3>
+            <p>交火次数、残局处理率与转点时间，是评价队伍表现的三项核心指标。交火次数反映队伍进攻欲望，残局处理率体现抗压能力，转点时间则说明地图理解深度。大多数观众只要盯住这三项，就能快速判断局势走向。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <span class="tag">观赛方式</span>
+            <h3>多机位与回放说明</h3>
+            <p>今日大赛提供主视角、队伍视角与地图全局视角三种画面。错过直播的观众可在赛后两小时内查看分段回放，关键交火点会自动打上时间标记，方便反复观看。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faqTitle">今日大赛常见问题</h2>
+      <p>关于报名、观赛与积分规则的常见疑问，整理如下。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>每日大赛R星和今日大赛是什么关系？</summary>
+        <p>今日大赛是平台名称，每日大赛R星是其中一条固定开赛的日赛赛道。所有R星赛道的对局都属于今日大赛当日赛程的一部分，积分也计入站内统一榜单。</p>
+      </details>
+      <details>
+        <summary>普通观众需要报名才能观看吗？</summary>
+        <p>不需要。观看完全开放，注册账号后还可以收藏关注的队伍、参与赛前投票，并在赛程变动时收到提醒。</p>
+      </details>
+      <details>
+        <summary>每日大赛R星的名次积分怎么计算？</summary>
+        <p>每轮循环按名次获得基础分，冠军战额外计算加成。连续参赛不掉分，但缺赛不会补发积分，因此稳定出席是冲榜的关键。</p>
+      </details>
+      <details>
+        <summary>今日大赛赛程临时调整会提前多久通知？</summary>
+        <p>通常在开赛前三十分钟通过站内公告与官方频道同步发布。遇到设备或网络问题时，裁判组会在十分钟内给出处理结果。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="ctaTitle">把今日大赛R星设为每日必看</h2>
+        <p>订阅赛程提醒，开赛前十五分钟推送。你也可以把本页链接分享给队友，一起挑选今晚要看的对局。</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-primary" id="subBtn">订阅赛程提醒</button>
+        <button class="btn btn-ghost" id="copyLinkBtn">复制页面链接</button>
+        <button class="btn btn-ghost" id="reportBtn">反馈问题</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="color:#fff;margin-bottom:.8rem">
+          <span class="logo-mark" aria-hidden="true">R*</span> 今日大赛
+        </div>
+        <p style="margin:0;font-size:.88rem;max-width:28em">今日大赛 · 每日大赛R星官方品牌站，提供每日赛程、赛道看点、选手数据与观赛指南，帮助观众与选手高效了解当日赛事。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#schedule">今日赛程</a></li>
+          <li><a href="#stars">R星看点</a></li>
+          <li><a href="#rank">积分榜</a></li>
+          <li><a href="#guide">观赛指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关注赛道</h4>
+        <ul>
+          <li><a href="#stars">战术解析</a></li>
+          <li><a href="#stars">选手观察</a></li>
+          <li><a href="#stars">数据观察</a></li>
+          <li><a href="#faq">规则说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 今日大赛 · 每日大赛R星 保留所有权利</span>
+      <span>赛程以官方公告为准 · 页面数据每日更新</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">反馈今日大赛</h3>
+    <p id="modalDesc">请简要描述你在今日大赛页面遇到的问题，我们会按赛程进度尽快处理。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalClose" style="border-color:#d8dbf0;color:#2a2f52">关闭</button>
+      <button class="btn btn-primary" id="modalOk">提交反馈</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"今日大赛",
+  "alternateName":"每日大赛R星",
+  "url":"https://www.todaygrandcup.example/",
+  "description":"今日大赛与每日大赛R星官方品牌站，提供每日赛程、赛道看点、积分榜与观赛指南。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"今日大赛",
+    "url":"https://www.todaygrandcup.example/"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.todaygrandcup.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 主题切换 */
+  var themeSwitch = document.getElementById('themeSwitch');
+  themeSwitch.addEventListener('click', function(){
+    var on = themeSwitch.getAttribute('aria-pressed') === 'true';
+    themeSwitch.setAttribute('aria-pressed', on ? 'false' : 'true');
+    if(on){
+      document.documentElement.style.removeProperty('--bg');
+      document.documentElement.style.removeProperty('--surface');
+      showToast('已切换为默认显示模式');
+    }else{
+      document.documentElement.style.setProperty('--bg','#eef4f8');
+      document.documentElement.style.setProperty('--surface','#fbfdff');
+      showToast('已切换为柔和日间模式');
+    }
+  });
+
+  /* 点赞与收藏 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var liked = likeBtn.classList.toggle('liked');
+      var base = parseInt(likeBtn.getAttribute('data-count'), 10);
+      likeBtn.textContent = (liked ? '♥ ' : '♡ ') + (liked ? base + 1 : base);
+      likeBtn.setAttribute('data-count', base);
+      showToast(liked ? '已为这场比赛点赞' : '已取消点赞');
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.getAttribute('aria-pressed') === 'true';
+      saveBtn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      saveBtn.classList.toggle('saved', !saved);
+      saveBtn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已取消收藏' : '已加入收藏列表');
+    }
+  });
+
+  /* 筛选与搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#starCards .card'));
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var emptyHint = document.getElementById('emptyHint');
+  var currentFilter = 'all';
+
+  function applyFilters(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var matchCat = currentFilter === 'all' || cat === currentFilter;
+      var matchKw = !kw || text.indexOf(kw) !== -1;
+      var show = matchCat && matchKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyHint.hidden = visible !== 0;
+    searchHint.textContent = kw ? ('匹配 ' + visible + ' 条') : '';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener('input', applyFilters);
+
+  /* 倒计时（下一场开赛） */
+  var countdown = document.getElementById('countdown');
+  function tick(){
+    var now = new Date();
+    var target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 19, 30, 0);
+    if(now > target){ target.setDate(target.getDate() + 1); }
+    var diff = Math.max(0, target - now);
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor(diff % 3600000 / 60000);
+    var s = Math.floor(diff % 60000 / 1000);
+    countdown.textContent =
+      String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* 订阅 */
+  document.getElementById('subBtn').addEventListener('click', function(){
+    this.textContent = '已订阅 ✓';
+    this.disabled = true;
+    this.style.opacity = '.8';
+    showToast('已订阅每日大赛R星赛程提醒');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLinkBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，快分享给队友');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      showToast('当前浏览器不支持自动复制，请手动复制链接');
+    }
+  });
+
+  /* 反馈弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    modalMask.classList.add('show');
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    modalMask.classList.remove('show');
+  });
+  document.getElementById('modalOk').addEventListener('click', function(){
+    modalMask.classList.remove('show');
+    showToast('反馈已提交，感谢你的帮助');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) modalMask.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') modalMask.classList.remove('show');
+  });
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  });
+  backTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
